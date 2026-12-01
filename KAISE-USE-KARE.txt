@@ -1,0 +1,22 @@
+SCRIPTEDGE CONSULTATION LANDING PAGE
+====================================
+
+Is folder me poora landing page hai. Saari files saath rakhni hain:
+  index.html  - page
+  lead.js     - form, video, animations (Google Sheet URL, WhatsApp number, sawal yahin hain)
+  lead.css    - is page ka extra design
+  base.css, landing.css - ScriptEdge website ka design
+  icon.svg, img/ - logo aur Mariya ki photos
+
+Leads kahan jaati hain:
+  1. Google Sheet  - wahi purana SCRIPT_URL (lead.js ke upar)
+  2. WhatsApp      - 919155960159 par poori details ke saath message khulta hai
+  3. Meta Pixel    - 855314840841749: PageView, aur form bharne par Contact + Lead
+
+Live kaise karein (sabse aasaan):
+  - https://app.netlify.com/drop kholo aur ye POORA folder drag karo. Link mil jayega.
+  - Ya Hostinger / kisi bhi hosting par ye saari files ek folder me upload kar do.
+
+Kuch badalna ho:
+  - Video: index.html me  data-id="_bSHVMyBJRY"  (aur thumbnail link) me naya YouTube ID.
+  - WhatsApp number ya Google Sheet: lead.js me  WA_NUMBER  /  SCRIPT_URL.
