@@ -288,7 +288,8 @@ $('#mainForm').addEventListener('submit', (e) => { e.preventDefault(); nx.click(
 function trackLead(slot) {
   try {
     if (typeof fbq === 'function') {
-      fbq('track', 'Contact');
+      /* Contact = the person finished the form and is going to WhatsApp with all details */
+      fbq('track', 'Contact', { content_name: 'ScriptEdge Consultation', content_category: slot || '', method: 'WhatsApp' });
       fbq('track', 'Lead', { content_name: 'ScriptEdge Consultation', content_category: slot || '' });
     }
   } catch (err) { /* tracking must never block the lead */ }
@@ -330,5 +331,9 @@ Preferred call time: ${a.q5}
 Please confirm my consultation slot. Thank you!`);
   fm.close();
   setTimeout(() => { $('#mainForm').reset(); $('#pdrop').classList.remove('show'); }, 400);
-  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+  const wa = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+  /* Instagram/Facebook in-app browsers often block new tabs: then open WhatsApp in this tab,
+     a moment later so the Contact and Lead events finish sending first */
+  const tab = window.open(wa, '_blank');
+  if (!tab) setTimeout(() => { location.href = wa; }, 600);
 }
