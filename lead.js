@@ -1,8 +1,8 @@
 'use strict';
 /* ================= SETTINGS =================
-   Leads go to the same Google Sheet script and the same WhatsApp number as the earlier ScriptEdge page. */
+   Leads go to the same Google Sheet script as the earlier ScriptEdge page, then join the ScriptEdge WhatsApp community. */
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw5-cAnZI-ruNGVWAMORNMzi2lCbjG26X6O69E7ZRr06Wy-2afbVe1Jn3o6Y-U1VmW3/exec';
-const WA_NUMBER = '919155960159';
+const COMMUNITY_LINK = 'https://chat.whatsapp.com/BadZClz8B7vBm085AdJANa';
 const CLIENT = 'ScriptEdge';
 
 const QUESTIONS = [
@@ -229,7 +229,7 @@ function show(n, back) {
   pfill.style.width = `${(n / TOTAL) * 100}%`;
   stepno.textContent = `Step ${n} of ${TOTAL}`;
   bk.hidden = n === 1;
-  nx.textContent = n === TOTAL ? 'Confirm & Continue on WhatsApp' : 'Continue';
+  nx.textContent = n === TOTAL ? 'Submit & Join WhatsApp Community' : 'Continue';
   fm.scrollTop = 0;
 }
 function valid(n) {
@@ -288,8 +288,8 @@ $('#mainForm').addEventListener('submit', (e) => { e.preventDefault(); nx.click(
 function trackLead(slot) {
   try {
     if (typeof fbq === 'function') {
-      /* Contact = the person finished the form and is going to WhatsApp with all details */
-      fbq('track', 'Contact', { content_name: 'ScriptEdge Consultation', content_category: slot || '', method: 'WhatsApp' });
+      /* Contact = the person finished the form and is going to join the WhatsApp community */
+      fbq('track', 'Contact', { content_name: 'ScriptEdge Consultation', content_category: slot || '', method: 'WhatsApp Community' });
       fbq('track', 'Lead', { content_name: 'ScriptEdge Consultation', content_category: slot || '' });
     }
   } catch (err) { /* tracking must never block the lead */ }
@@ -314,26 +314,10 @@ function submitForm() {
 
   trackLead(a.q5);
 
-  const msg = encodeURIComponent(`Hello ScriptEdge Team! 👋
-
-I'd like to book a consultation. Here are my details:
-
-Name: ${name}
-WhatsApp: ${phone}
-
-Affiliate Platform/Company: ${platform}
-Experience: ${a.q1}
-Current stage: ${a.q2}
-Invested so far: ${a.q3}
-Ready to invest in growth: ${a.q4}
-Preferred call time: ${a.q5}
-
-Please confirm my consultation slot. Thank you!`);
   fm.close();
   setTimeout(() => { $('#mainForm').reset(); $('#pdrop').classList.remove('show'); }, 400);
-  const wa = `https://wa.me/${WA_NUMBER}?text=${msg}`;
-  /* Instagram/Facebook in-app browsers often block new tabs: then open WhatsApp in this tab,
+  /* Instagram/Facebook in-app browsers often block new tabs: then open the community in this tab,
      a moment later so the Contact and Lead events finish sending first */
-  const tab = window.open(wa, '_blank');
-  if (!tab) setTimeout(() => { location.href = wa; }, 600);
+  const tab = window.open(COMMUNITY_LINK, '_blank');
+  if (!tab) setTimeout(() => { location.href = COMMUNITY_LINK; }, 600);
 }
